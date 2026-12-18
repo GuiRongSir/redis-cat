@@ -48,8 +48,8 @@ export const SETTINGS_LINKS: SettingsLinksConfig = {
   follow: {
     title: { zh: '关注我们', en: 'Follow us' },
     links: [
-      { name: { zh: 'GitHub', en: 'GitHub' }, url: 'https://rediscat.rcgzs.top/guide/' },
-      { name: { zh: '微信公众号', en: 'WeChat' }, url: 'https://rediscat.rcgzs.top/guide/' },
+      { name: { zh: 'GitHub', en: 'GitHub' }, url: 'https://github.com/GuiRongSir/redis-cat' },
+      { name: { zh: '联系我们', en: 'Contact' }, url: 'http://local.rediscat.com/guide/contact.html' },
       { name: '', url: '' },
       { name: '', url: '' },
     ],
@@ -57,8 +57,8 @@ export const SETTINGS_LINKS: SettingsLinksConfig = {
   support: {
     title: { zh: '技术支持', en: 'Support' },
     links: [
-      { name: { zh: '用户指南', en: 'User guide' }, url: 'https://rediscat.rcgzs.top/guide/' },
-      { name: { zh: '联系邮箱', en: 'Contact email' }, url: 'https://rediscat.rcgzs.top/guide/' },
+      { name: { zh: '用户指南', en: 'User guide' }, url: 'https://rediscat.rcgzs.top/guide/overview.html' },
+      { name: { zh: '报告错误', en: 'Report an error' }, url: 'https://github.com/GuiRongSir/redis-cat/issues' },
       { name: '', url: '' },
       { name: '', url: '' },
     ],
@@ -69,7 +69,7 @@ export const SETTINGS_LINKS: SettingsLinksConfig = {
   },
   manual: {
     label: { zh: '使用手册', en: 'User manual' },
-    url: 'https://rediscat.rcgzs.top/guide/',
+    url: 'https://rediscat.rcgzs.top/guide/overview.html',
     unset: { zh: '未配置', en: 'Not configured' },
   },
   purchase: {
