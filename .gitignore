@@ -1,0 +1,40 @@
+# 构建产物与依赖
+/target
+/app/node_modules
+/app/dist
+/app/src-tauri/target
+/app/src-tauri/gen
+
+# 本地环境与工具配置
+/.cargo
+/.codebuddy
+/.vscode
+/private
+
+# 非桌面端项目内容（管理端、官网、手册）与开发过程产物
+/管理端
+/docs
+/.runtime
+/.tmp-*
+/监控跟随测试截图
+/*.txt
+/app/_*.txt
+/*.rdb
+/*.aof
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+__pycache__/
+*.pyc
+
+# 密钥与证书
+*.pem
+*.key
+.env
+.env.*
+
+# 系统文件
+**/.DS_Store
+Thumbs.db
