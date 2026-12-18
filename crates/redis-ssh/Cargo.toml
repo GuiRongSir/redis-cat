@@ -1,0 +1,15 @@
+[package]
+name = "redis-ssh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "SSH tunnels for Redis Cat (M3)"
+
+[dependencies]
+rediscat-sdk.workspace = true
+russh.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true

@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Untouchable chrome except where antd owns the element: an unlayered element
+   rule outranks every rule antd writes (its styles live in @layer), so leaving
+   those in here would silently overwrite the component's own font token. The
+   exclusion sits in `:where()` so it costs no specificity: a plain element
+   selector must stay the weakest rule in the stylesheet, or every classed
+   control in the app would inherit this `font` instead of its own size. */
+button:where(:not([class*='ant-'])),
+input:where(:not([class*='ant-'])),
+select:where(:not([class*='ant-'])),
+textarea:where(:not([class*='ant-'])) {
+  font: inherit;
+  color: inherit;
+}
+
+button:where(:not([class*='ant-'])) {
+  cursor: pointer;
+}
+
+/* A native button that cannot be pressed stops pointing; antd's own disabled
+   affordance (not-allowed) stays on its buttons, so a disabled button in a row
+   points the same way as the disabled field beside it. */
+button:where(:not([class*='ant-'])):disabled {
+  cursor: default;
+}
+
+/* Same rule as the element resets above: unlayered, these would outrank every
+   margin and padding antd puts on its own list chrome — a Dropdown menu, a Tree
+   or a Pagination is a `ul`, so zeroing it silently removes the menu's inner
+   spacing. `:where()` keeps both halves at zero specificity, which is what makes
+   a bare element selector the weakest rule in the sheet. */
+:where(h1, h2, h3, p, ul, ol, dl, dd):where(:not([class*='ant-'])) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol):where(:not([class*='ant-'])) {
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* A visible ring for focusable chrome. Dialogs are excluded: they are focused
+   programmatically when they open and their shell is wider and squarer than
+   the rounded panel inside, so the ring reads as a stray square border. antd
+   controls are excluded too — they draw their own outline from the primary
+   token, and a second ring on top of it reads as a mistake. */
+:focus-visible:not(input):not(textarea):not(select):not(dialog):where(:not([class*='ant-'])) {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line);
+}
+
+/* Text controls get no ring: the native focus chrome looks crude here. They
+   signal focus through their own border (or their container's focus-within).
+   antd's inputs and textareas keep the outline they animate in. */
+input:focus-visible:where(:not([class*='ant-'])),
+textarea:focus-visible:where(:not([class*='ant-'])) {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--accent-line);
+}
+
+/* Dialogs rest focus on the <dialog> shell when no field is autofocused; never
+   ring the whole sheet — it would read as a stray border around the modal. */
+dialog:focus,
+dialog:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Browsers give code and preformatted text their own monospace face. The
+   interface has one face, so these inherit it like every other text node; the
+   editors sit outside this sheet and take their font from their options. */
+:where(code, kbd, samp, pre) {
+  font-family: inherit;
+}
+
+/* One face for the whole interface, inherited from `body`, the same one the
+   connections rail names its connections in. `.mono` survives as a promise
+   about figures rather than glyphs: it keeps numbers on one width so counts,
+   ports and ids still line up in a column. */
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A custom scrollbar never fades the way the platform's own does, so the thumb
+   is drawn only while its box is moving: the app marks `is-scrolling` from the
+   scroll event and takes it off once the box rests. The 8px gutter stays in
+   either state — a list must not lurch sideways when it starts to scroll — and
+   the pointer can still find the thumb on a resting box. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius);
+  transition: background-color 160ms ease;
+}
+
+.is-scrolling::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}

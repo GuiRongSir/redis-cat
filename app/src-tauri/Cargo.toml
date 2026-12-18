@@ -1,0 +1,44 @@
+[package]
+name = "rediscat-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Redis Cat Redis desktop client"
+
+[lib]
+name = "rediscat_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+rediscat-sdk.workspace = true
+rediscat-license.workspace = true
+parking_lot.workspace = true
+redis-codec.workspace = true
+redis-core.workspace = true
+redis-index.workspace = true
+redis-rdb.workspace = true
+redis-ssh.workspace = true
+reqwest.workspace = true
+ring.workspace = true
+rusqlite.workspace = true
+rustls.workspace = true
+rust_xlsxwriter = { version = "0.101", features = [] }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "~2.11", features = [] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+uuid.workspace = true

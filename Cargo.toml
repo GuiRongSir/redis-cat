@@ -1,0 +1,101 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/rediscat-sdk",
+  "crates/rediscat-license",
+  "crates/redis-core",
+  "crates/redis-index",
+  "crates/redis-codec",
+  "crates/redis-ssh",
+  "crates/redis-rdb",
+  "crates/rediscat-cli",
+  "app/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+authors = ["guirong"]
+
+[workspace.dependencies]
+rediscat-sdk = { path = "crates/rediscat-sdk" }
+rediscat-license = { path = "crates/rediscat-license" }
+redis-core = { path = "crates/redis-core" }
+redis-index = { path = "crates/redis-index" }
+redis-codec = { path = "crates/redis-codec" }
+redis-ssh = { path = "crates/redis-ssh" }
+redis-rdb = { path = "crates/redis-rdb" }
+
+anyhow = "1.0"
+base64 = "0.23"
+brotli = "9"
+csv = "1.4"
+dashmap = "6.2"
+flate2 = "1.1"
+futures-util = "0.3"
+lz4_flex = "0.14"
+parking_lot = "0.12"
+rand = "0.10"
+regex = "1.13"
+reqwest = { version = "0.13", default-features = false, features = [
+  "json",
+  "rustls-no-provider",
+] }
+ring = "0.17"
+rmp-serde = "1.3"
+# redis-rs builds rustls without a crypto backend: it leaves that choice to the
+# application, and without one the first TLS handshake panics instead of
+# failing. `ring` also keeps the whole app on the backend russh already brings.
+rustls = { version = "0.23", default-features = false, features = [
+  "ring",
+  "std",
+  "tls12",
+] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+# `ring` instead of the default aws-lc-rs so the whole app shares one crypto
+# stack and needs no C toolchain; `rsa` keeps RSA host keys working.
+russh = { version = "0.65", default-features = false, features = [
+  "flate2",
+  "ring",
+  "rsa",
+] }
+ruzstd = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde-pickle = "1.2"
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.52", features = ["full"] }
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+uuid = { version = "1.28", features = ["v4", "serde"] }
+
+redis = { version = "1.7", features = [
+  "tokio-comp",
+  "connection-manager",
+  "cluster-async",
+  "sentinel",
+  "streams",
+  "script",
+  "acl",
+  "json",
+  "geospatial",
+  "tls-rustls",
+  "tls-rustls-insecure",
+  "tokio-rustls-comp",
+] }
+
+[profile.dev]
+opt-level = 0
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

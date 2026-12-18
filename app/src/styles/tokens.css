@@ -1,0 +1,349 @@
+:root {
+  color-scheme: dark;
+
+  /* The neutral ramp the reference is painted on: #1f1f1f under everything, a
+     #292929 panel, #313131 for whatever floats over a panel. antd publishes all
+     three (they are the dark `PRIMER` pins in src/theme/antd.ts), so an antd
+     surface and an app-drawn one are the same grey by construction. */
+  --bg: #1f1f1f;
+  --bg-elevated: #292929;
+  --bg-raised: #313131;
+  --input-bg: #292929;
+  /* The right-hand workspace and the strip of session tabs that tops it: one
+     step above the window's canvas, so the two halves of the window read as two
+     surfaces. The light theme keeps the strip on the canvas grey it had. */
+  --bg-workspace: #292929;
+
+  /* The session tab you are on. The strip is the window's canvas and the page
+     below it a step up, so the tab has to clear the canvas by more than that
+     step: at #313131 it sat one notch above the page and read as the same grey
+     as the strip it was cut from. */
+  --bg-tab-active: #3c3c3c;
+
+  /* The section blocks down the rail of the runtime report. They have to read as
+     blocks on the card they sit on, and this theme's card is the darkest surface
+     there is, so the block is the step above it. */
+  --bg-swatch: #303030;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: #3c3c3c;
+  --hover: rgba(255, 255, 255, 0.1);
+  --active: rgba(255, 255, 255, 0.16);
+  /* A count chip has to be read as a figure, not just noticed as a shape: this
+     step sits above the shared `--active` so the number carries full ink. */
+  --active-strong: rgba(255, 255, 255, 0.24);
+
+  /* Three neutral whites, with nothing tinted: a blue-grey secondary reads as a
+     dim card long before it reads as unreadable text, and on a neutral panel it
+     is the first thing picked up. `--text-faint` keeps a grey on purpose — it is
+     the placeholder and glyph step, never a line you have to read. */
+  --text: #ffffff;
+  --text-muted: #d4d4d4;
+  --text-faint: #9d9d9d;
+
+  /* Ant Design's ramp. ThemeProvider republishes the exact values antd computed
+     for the active theme onto this element, so these are the first-paint
+     defaults and the single place to look up what a name means. The dark
+     algorithm walks a pinned colour back down a step of its own palette, which
+     is why the accent here is not the seed in the light block below. */
+  --accent: #d64841;
+  --accent-hover: #e8736a;
+  --accent-soft: #38242a;
+  --accent-line: #582624;
+  /* Accent used as ink on a plain surface. The dark theme's readable red is the
+     brand tint the reference paints its own mark with — #d64841 is a fill and a
+     line, and only carries text at 4:1. A deliberate per-theme pick, so it is
+     not bridged. */
+  --accent-ink: #ff9c9c;
+
+  /* How much of a connection's own marker colour a marked surface takes: the
+     tint behind a selected row, and the quieter one that becomes the keyspace
+     column's background — quietest of the two, since the keys written on it are
+     what has to stay legible. Percentages rather than fixed hexes, because the
+     colour is the reader's choice and only the weight is the theme's; the light
+     block asks for less of the same hue to read at the same weight on a white
+     card. */
+  --conn-tint: 18%;
+  --conn-wash: 7%;
+
+  /* The two washes the comparison paints on a value cell: red where the two
+     instances disagree, violet where only one of them reports the parameter.
+     Both are tints, not fills — the value keeps --text on top of them. */
+  --diff-changed: rgba(214, 72, 65, 0.16);
+  --diff-only: rgba(150, 96, 235, 0.16);
+
+  /* The one field the app paints blue: the database and peer address a MONITOR
+     line came from. Red is the app's own voice — actions, focus, the row in
+     hand — so the stream's provenance takes a colour of its own rather than
+     borrowing that voice.
+
+     One value for both themes, unlike the inks around it: this shade is pinned
+     by hand, and a second step would be a different blue under the same name. It
+     measures 3.7:1 on the light card, under the 4.5:1 floor the rest of this
+     file holds, and is accepted as such — see contrast.test.ts. */
+  --peer-ink: #3875f6;
+
+  /* The two-step ramp for rows and menu entries the app still paints itself,
+     plus the scrollbar thumb. Same values ThemeProvider bridges from antd. */
+  --item-hover: rgba(255, 255, 255, 0.1);
+  --item-active: #38242a;
+  --item-active-hover: #7b2f2c;
+  /* The selected key row sits one step above the canvas, where the shared item
+     tint is too close to the panel to read. Its own wash is brighter; hover
+     still deepens it by one step. */
+  --tree-row-active: #5a2a2e;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+
+  /* antd's spotlight, which paints the hover tooltip. */
+  --tooltip-bg: #3a3a3a;
+  --tooltip-fg: #ffffff;
+
+  /* Key-type hues: seven steps around the wheel (violet, green, blue, orange,
+     magenta, cyan, yellow), each one an antd preset ramp so a 6px dot or a 60px
+     pill names its type on its own without borrowing the accent or the
+     success/warning/danger tones. `-soft` is the pill tint; the dot uses the
+     plain hue. */
+  --type-string: #b98cff;
+  --type-string-soft: rgba(150, 96, 235, 0.14);
+  --type-hash: #7fb3ff;
+  --type-hash-soft: rgba(86, 148, 230, 0.14);
+  --type-list: #8bd08a;
+  --type-list-soft: rgba(96, 190, 110, 0.14);
+  --type-set: #eda05f;
+  --type-set-soft: rgba(226, 140, 66, 0.14);
+  --type-zset: #13c2c2;
+  --type-zset-soft: rgba(19, 194, 194, 0.14);
+  --type-stream: #ef8fb6;
+  --type-stream-soft: rgba(222, 110, 160, 0.14);
+  --type-json: #fadb14;
+  --type-json-soft: rgba(250, 219, 20, 0.14);
+
+  /* The charts draw in a set of their own: red, orange, sky, violet — lighter
+     than the type wheel above. A 1.5px line on its own card can afford more
+     light than a glyph set in a sentence, and four tiles side by side want four
+     hues told apart at a glance. These are per-theme picks, so the light block
+     restates them. */
+  --metric-ops: #ff7a7a;
+  --metric-memory: #ffb066;
+  --metric-hitRate: #79c0ff;
+  --metric-net: #c9a6ff;
+
+  /* Status ramp, bridged for the fills, borders and dots; the `-ink` steps are
+     the shade of the same hue that stays readable when a status colour is used
+     as a glyph or a sentence. The error hue is a burnt orange, so a failure is
+     never mistaken for the brand red; these inks are deliberate per-theme picks
+     like --accent-ink, so they are not bridged. */
+  --danger: #bd6025;
+  --danger-soft: #261913;
+  --danger-line: #502f1a;
+  --danger-ink: #ffa656;
+  --success: #49aa19;
+  --success-soft: #162312;
+  --success-line: #274916;
+  --success-ink: #6abe39;
+  --warning: #d89614;
+
+  /* The app's ambient wash, now the brand red rather than the retired blue. */
+  --glow: rgba(214, 72, 65, 0.07);
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* The lift under a chip that sits on its own surface: the activity rail's
+     selected entry. One step of shadow, the same the reference uses for it. */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
+  /* The amber a folder row leads with. It is a hue of its own rather than one of
+     the seven type colours: a folder holds keys of every type and must not read
+     as one of them. */
+  --folder-ink: #e0a13a;
+
+  /* JSON syntax highlighting (dark). Booleans used to take the brand gold, so
+     they now sit on antd's purple; a null is plain secondary text. */
+  --json-key: #d99a9a;
+  --json-string: #8fbfe8;
+  --json-number: #9fce9c;
+  --json-boolean: #b37feb;
+  --json-null: var(--text-muted);
+
+  /* The interface's one face: everything inherits it, from the rail's
+     connection names down to the last count. Editors are the only exception,
+     and they read their font from `lib/editorFonts.ts` rather than from here. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* Only the console's terminal uses this, where a fixed advance is what keeps
+     the columns lined up. No interface text is set in it. */
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --radius-sm: 3px;
+  --radius: 4px;
+  /* Two steps, both slight: a control gets a trace of a corner, a container one
+     pixel more. `--radius-sm` is overwritten at runtime by antd's own
+     `borderRadius` (see theme/antd.ts, which seeds 3), so the value here is the
+     cold-start fallback and has to match it. Nothing on a page may hard-code a
+     larger radius: 5px and up reads as a rounded card, which this app is not. */
+  /* One height for every small control — buttons, switches, segmented frames.
+     Controls sharing a row must never sit at different heights. Matches antd's
+     controlHeightSM and its switch track height; see src/theme/antd.ts. */
+  --control-h: 22px;
+  --rail-w: 52px;
+  --sidebar-w: 240px;
+  --keytree-w: 280px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Copies of the application theme resolved here on the root. A descendant
+     may repaint the plain names for its own surface (the console's terminal
+     mode does), and a panel living inside it still needs the application's ink
+     and edges. Because these are computed on the root, they hold the theme's
+     values regardless of what a nested scope redefines. */
+  --app-bg: var(--bg);
+  --app-bg-elevated: var(--bg-elevated);
+  --app-bg-raised: var(--bg-raised);
+  --app-bg-tab-active: var(--bg-tab-active);
+  --app-input-bg: var(--input-bg);
+  --app-border: var(--border);
+  --app-border-strong: var(--border-strong);
+  --app-hover: var(--hover);
+  --app-active: var(--active);
+  --app-text: var(--text);
+  --app-text-muted: var(--text-muted);
+  --app-text-faint: var(--text-faint);
+  --app-accent: var(--accent);
+  --app-accent-hover: var(--accent-hover);
+  --app-accent-soft: var(--accent-soft);
+  --app-accent-line: var(--accent-line);
+  --app-accent-ink: var(--accent-ink);
+  --app-danger: var(--danger);
+  --app-danger-ink: var(--danger-ink);
+  --app-success-ink: var(--success-ink);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* The reference's light ramp: a cool near-white #f4f5f7 under the rail and
+     the window's canvas, a white panel for everything the reader works on, and
+     #fafafa for the shelf between them. antd's `colorBgLayout` is pinned to the
+     same value in src/theme/antd.ts. Both antd's `colorBgContainer` and its
+     `colorBgElevated` are #ffffff here, so `--bg-raised` is the one value in
+     this file that is not a published token. */
+  --bg: #f4f5f7;
+  --bg-elevated: #ffffff;
+  --bg-raised: #fafafa;
+  --input-bg: #ffffff;
+  --bg-workspace: #fafafa;
+  /* White against a grey strip, which is the selection this theme already had. */
+  --bg-tab-active: #ffffff;
+  /* Blocks that read as a step inside a white card — the settings drawer's
+     groups, and the pill cut of the sub-tab bar. */
+  --bg-swatch: #f3f4f6;
+
+  --border: #e5e7eb;
+  --border-strong: #dcdfe3;
+  --hover: #f3f4f6;
+  --active: #eceef2;
+  --active-strong: rgba(31, 41, 55, 0.1);
+
+  --text: #1f2937;
+  /* A notch under the reference's #6b7280: this step is also painted on the
+     hover and wash chips (#f3f4f6, #eceef2), where that grey measures
+     4.2-4.4:1 and a chip label still has to clear 4.5. */
+  --text-muted: #636a77;
+  --text-faint: #9ca3af;
+
+  /* Same names, light-theme values; the seed is what antd publishes unchanged
+     under the default algorithm, so this block is the palette as measured. */
+  --accent: #d9382e;
+  --accent-hover: #e66355;
+  --accent-soft: #fceceb;
+  --accent-line: #ffbdb0;
+  /* The light ramp runs the other way: its hover shade is too pale for 11.5px
+     text, so the ink here is one step under the seed (6.0:1 on --bg, 6.6:1 on
+     the white panel). */
+  --accent-ink: #b3241c;
+
+  --conn-tint: 10%;
+  --conn-wash: 5%;
+
+  /* Same two washes, pulled back to 10%: on a light card a heavier tint reads
+     as a highlighter stripe, and both hues already sit deep enough to show. */
+  --diff-changed: rgba(217, 56, 46, 0.1);
+  --diff-only: rgba(109, 62, 203, 0.1);
+
+  --item-hover: #f3f4f6;
+  --item-active: #fceceb;
+  --item-active-hover: #ffe0d9;
+  /* The light theme's shared tint already reads on a white panel. */
+  --tree-row-active: #fceceb;
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-thumb-hover: #9ca3af;
+
+  --tooltip-bg: rgba(31, 41, 55, 0.92);
+  --tooltip-fg: #ffffff;
+
+  /* Same seven hues, now as the solid pastel chips the reference paints: an ink
+     deep enough for a 13px label, a tint light enough to sit under it. A solid
+     tint rather than an alpha wash, because a wash takes the hue of whatever
+     card it lands on, while a chip should name its type the same way on the
+     canvas and on the white panel. Ratios are verified against BOTH surfaces a
+     chip can land on — `--bg` #f4f5f7 (the value panel header) and `--bg-elevated`
+     #ffffff — because the darker of the two decides; the tightest pair here is
+     `--type-set` at 5.1:1. */
+  --type-string: #4338ca;
+  --type-string-soft: #e0e7ff;
+  --type-hash: #1d4ed8;
+  --type-hash-soft: #dbeafe;
+  --type-list: #166534;
+  --type-list-soft: #dcfce7;
+  --type-set: #a44a00;
+  --type-set-soft: #ffedd5;
+  --type-zset: #b91c1c;
+  --type-zset-soft: #fee2e2;
+  --type-stream: #9d174d;
+  --type-stream-soft: #fce7f3;
+  --type-json: #854d0e;
+  --type-json-soft: #fef9c3;
+
+  /* The same four hues, stepped down only as far as the light card needs: still
+     bright in their own right, but each holding better than 3:1 against
+     #f6f8fa. */
+  --metric-ops: #e5484d;
+  --metric-memory: #e07c00;
+  --metric-hitRate: #2f81f7;
+  --metric-net: #8250df;
+
+  /* Antd's status ramp, published by the bridge in both themes: the deep
+     variants the app used to pick by hand are gone, so a success chip is the
+     same green antd paints a Result or an Alert. */
+  --success: #52c41a;
+  --success-soft: #f6ffed;
+  --success-line: #b7eb8f;
+  --success-ink: #237804;
+  --warning: #faad14;
+  --danger: #d4380d;
+  --danger-soft: #ffefe6;
+  --danger-line: #faab87;
+  /* These are NOT the Text/TextActive steps antd's own ramp reaches for on a
+     hover: on a light surface those read at 4.24 and 3.18, because antd picks its
+     status hues for fills, not for body text. The light theme has to be readable,
+     so the ink steps go one palette slot deeper — volcano-7 and green-8, still
+     antd's own ramp — and land at ~5.5 against both #f7f7f7 and white. A warning
+     has no readable step of its own in this ramp, so `--warning` stays the only
+     amber and is used on fills. */
+  --danger-ink: #ad2102;
+
+  /* The ambient wash follows the accent, and the shadows drop the warm tint the
+     old parchment surfaces carried. */
+  --glow: rgba(217, 56, 46, 0.07);
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+  /* Deep enough to read as a folder rather than as a pale glyph on white. */
+  --folder-ink: #d97706;
+
+  /* JSON syntax highlighting (light), read straight off the reference: a near
+     black key, a green string, an orange number, a violet boolean. */
+  --json-key: #0f172a;
+  --json-string: #15803d;
+  --json-number: #c2410c;
+  --json-boolean: #7c3aed;
+  --json-null: var(--text-muted);
+}

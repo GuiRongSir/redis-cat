@@ -1,0 +1,27 @@
+[package]
+name = "redis-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Redis session, command and INFO handling for Redis Cat"
+
+[dependencies]
+base64.workspace = true
+rediscat-sdk.workspace = true
+futures-util.workspace = true
+redis.workspace = true
+redis-ssh.workspace = true
+rustls.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+# The SSH tunnel tests run a throwaway bastion in-process, which needs to mint a
+# host key and speak the server side of the protocol.
+rand.workspace = true
+redis-codec.workspace = true
+russh.workspace = true

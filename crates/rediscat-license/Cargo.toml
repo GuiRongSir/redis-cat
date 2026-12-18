@@ -1,0 +1,17 @@
+[package]
+name = "rediscat-license"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Offline verification and local state for Redis Cat editions"
+
+[dependencies]
+rediscat-sdk = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+ring = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }

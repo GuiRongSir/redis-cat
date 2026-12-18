@@ -1,0 +1,11 @@
+[package]
+name = "redis-index"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "In-memory keyspace index and tree helpers for Redis Cat"
+
+[dependencies]
+rediscat-sdk.workspace = true
+regex.workspace = true
