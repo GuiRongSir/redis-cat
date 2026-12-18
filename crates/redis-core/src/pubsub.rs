@@ -158,7 +158,7 @@ impl RedisSession {
 /// back to zero.
 fn numsub_stats(flat: &[redis::Value]) -> Vec<PubSubChannelStat> {
     let mut stats = Vec::with_capacity(flat.len() / 2);
-    for row in flat.chunks_exact(2) {
+    for row in flat.as_chunks::<2>().0 {
         let channel = match &row[0] {
             redis::Value::BulkString(bytes) => String::from_utf8_lossy(bytes).into_owned(),
             redis::Value::SimpleString(text) => text.clone(),

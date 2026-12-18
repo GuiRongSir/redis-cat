@@ -244,7 +244,10 @@ fn taken_count(replies: &[redis::Value]) -> u64 {
 /// payload — an error reply, a nil, an empty bulk string — drops that key.
 fn records_from_replies(keys: &[String], replies: &[redis::Value]) -> Vec<KeyDump> {
     let mut records = Vec::with_capacity(keys.len());
-    for (key, group) in keys.iter().zip(replies.chunks_exact(COMMANDS_PER_KEY)) {
+    for (key, group) in keys
+        .iter()
+        .zip(replies.as_chunks::<COMMANDS_PER_KEY>().0)
+    {
         let payload = match &group[0] {
             redis::Value::BulkString(bytes) if !bytes.is_empty() => bytes.clone(),
             _ => continue,
