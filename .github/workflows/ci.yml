@@ -56,7 +56,6 @@ jobs:
   bundle:
     name: Bundle (${{ matrix.label }})
     if: github.event_name == 'workflow_dispatch'
-    needs: check
     strategy:
       fail-fast: false
       matrix:
