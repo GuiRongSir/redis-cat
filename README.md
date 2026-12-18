@@ -23,26 +23,26 @@ Full instructions, feature guides and FAQs are available in the online user manu
 
 ### Server status
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/status.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/status.png" alt="Server status" />
+<a href="assets/screenshots/status.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/status.png" alt="Server status" />
 </a>
 
 ### Keyspace and value editing
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/keyspace.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/keyspace.png" alt="Keyspace and value editing" />
+<a href="assets/screenshots/keyspace.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/keyspace.png" alt="Keyspace and value editing" />
 </a>
 
 ### Command-line terminal
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/terminal.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/terminal.png" alt="Command-line terminal" />
+<a href="assets/screenshots/terminal.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/terminal.png" alt="Command-line terminal" />
 </a>
 
 ### Settings centre
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/settings.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/settings.png" alt="Settings centre" />
+<a href="assets/screenshots/settings.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/settings.png" alt="Settings centre" />
 </a>
 
 ## Features

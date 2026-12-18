@@ -18,26 +18,26 @@ Redis Cat 使用 Rust 负责全部 Redis I/O 与安全边界，Tauri 2 承载桌
 
 ### 运行状态
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/status.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/status.png" alt="运行状态" />
+<a href="assets/screenshots/status.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/status.png" alt="运行状态" />
 </a>
 
 ### 键空间与值编辑
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/keyspace.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/keyspace.png" alt="键空间与值编辑" />
+<a href="assets/screenshots/keyspace.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/keyspace.png" alt="键空间与值编辑" />
 </a>
 
 ### 命令行终端
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/terminal.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/terminal.png" alt="命令行终端" />
+<a href="assets/screenshots/terminal.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/terminal.png" alt="命令行终端" />
 </a>
 
 ### 设置中心
 
-<a href="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/settings.png" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/GuiRongSir/redis-cat/blob/main/assets/screenshots/settings.png" alt="设置中心" />
+<a href="assets/screenshots/settings.png" target="_blank" rel="noopener noreferrer">
+  <img src="assets/screenshots/settings.png" alt="设置中心" />
 </a>
 
 ## 功能特性
