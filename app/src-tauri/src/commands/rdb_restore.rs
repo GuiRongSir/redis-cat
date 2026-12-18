@@ -631,10 +631,7 @@ impl<'a, T> Chunker<'a, T> {
             return false;
         }
         self.batch.push(item);
-        if self.batch.len() >= RESTORE_CHUNK && !self.drain() {
-            return false;
-        }
-        true
+        self.batch.len() < RESTORE_CHUNK || self.drain()
     }
 
     /// Hand what is collected to the writer. Answers whether it took it.
