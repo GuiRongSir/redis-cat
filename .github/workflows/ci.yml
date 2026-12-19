@@ -60,8 +60,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # macos-latest is arm64; macos-15-intel builds the x64 DMG natively.
           - platform: macos-latest
             label: macOS
+          - platform: macos-15-intel
+            label: macOS-x64
           - platform: windows-latest
             label: Windows
           - platform: ubuntu-22.04
